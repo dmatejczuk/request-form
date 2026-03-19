@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="pl">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Net-Stack Pro</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/css/bootstrap.min.css" rel="stylesheet"
+        integrity="sha384-EVSTQN3/azprG1Anm3QDgpJLIm9Nao0Yz1ztcQTwFspd3yD65VohhpuuCOmLASjC" crossorigin="anonymous">
+    <link rel="stylesheet" href="./style.css">
+</head>
+
+<body>
+
+    <nav class="navbar navbar-dark bg-dark">
+        <div class="container-fluid">
+            <a class="navbar-brand" href="#">
+                Net-Stack Pro
+            </a>
+        </div>
+    </nav>
+
+    <div class="container mt-4">
+        <div class="row">
+            <div class="col-md-7 col-xs-12">
+                <div class="card shadow rounded p-3">
+                    <div class="card-body">
+                        <div class="col-12">
+                            <h4 class="mb-3">Skonfiguruj Serwer</h4>
+                            <form class="needs-validation quoteForm" novalidate="">
+                                <div class="row g-3">
+                                    <div class="col-12">
+                                        <label for="clientName" class="form-label">Nazwa klienta: </label>
+                                        <input type="text" class="form-control" id="clientName" name="clientName"
+                                            placeholder="Jan Kowalski" value="" required>
+                                        <div class="invalid-feedback">
+                                            Nazwa klienta jest wymagana
+                                        </div>
+                                    </div>
+                                    <div class="col-12">
+                                        <label for="serverType" class="form-label">Rodzaj serwera</label>
+                                        <select class="form-select" id="serverType" name="serverType" required>
+                                            <option value="">Wybierz rodzaj serwera...</option>
+                                            <option value="100">Micro (100 zł/mc)</option>
+                                            <option value="250">Standard (250 zł/mc)</option>
+                                            <option value="500">Enterprise (500 zł/mc)</option>
+                                        </select>
+                                        <div class="invalid-feedback">
+                                            Proszę wybrać rodzaj serwera
+                                        </div>
+                                    </div>
+
+                                    <div class="col-12">
+                                        <label for="hardDrive" class="form-label">Przestrzeń dyskowa (GB): <span
+                                                class="discSpace"> 30</span></label>
+                                        <input type="range" class="form-range" min="10" max="100" value="30" step="10"
+                                            name="hardDrive" id="hardDrive">
+                                    </div>
+
+                                    <div class="col-12">
+                                        <div class="form-check">
+                                            <input type="checkbox" class="form-check-input" id="techSupport"
+                                                name="techSupport">
+                                            <label class="form-check-label" for="techSupport">Wsparcie techniczne 24/7
+                                                (+150zł)</label>
+                                        </div>
+                                    </div>
+                                    <button class="w-100 btn btn-success rounded btn-lg" type="submit">Generuj
+                                        wycenę</button>
+                                </div>
+                            </form>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-5 col-xs-12 my-4 my-md-0">
+                <div class="card shadow sticky-lg-top rounded p-3">
+                    <div class="card-body">
+
+                        <h4 class="mb-3">Podsumowanie</h4>
+                        <div class="quotePlaceholder text-center py-5">
+                            <div class="alert alert-secondary mb-0">
+                                Tutaj pojawi się twoja wycena
+                            </div>
+                        </div>
+
+                        <div class="quoteResult d-none p-3 green-border rounded">
+                            <table class="table table-striped quoteSummary">
+                                <tbody>
+                                    <tr>
+                                        <td>Klient:</td>
+                                        <td id="customer"></td>
+                                    </tr>
+                                    <tr>
+                                        <td>Baza (Serwer):</td>
+                                        <td id="server"></td>
+                                    </tr>
+                                    <tr>
+                                        <td>Dysk (<span id="discSize"></span> GB):</td>
+                                        <td id="discPrice"></td>
+                                    </tr>
+                                    <tr class="table-dark fw-bold">
+                                        <td>Suma końcowa:</td>
+                                        <td id="totalPrice" style="color: green"></td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+
+                    </div>
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+    <script src="main.js">
+        
+    </script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/js/bootstrap.bundle.min.js"
+        integrity="sha384-MrcW6ZMFYlzcLA8Nl+NtUVF0sA7MsXsP1UyJoMp4YLEuNSfAP+JcXn/tWtIaxVXM"
+        crossorigin="anonymous"></script>
+</body>
+
+</html>
